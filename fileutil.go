@@ -88,6 +88,10 @@ func GetFileContentTypeExt(out *os.File, file string) (string, error) {
 		return "video/quicktime", nil
 	case ".json":
 		return "application/json; charset=utf-8", nil
+	case ".m3u8":
+		return "application/vnd.apple.mpegurl", nil
+	case ".m3u":
+		return "audio/mpegurl", nil
 	}
 
 	return GetFileContentType(out)
