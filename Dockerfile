@@ -1,4 +1,4 @@
-FROM golang:1.17
+FROM golang:1.26
 
 RUN mkdir /fs-over-http \
  && mkdir /foh-files
