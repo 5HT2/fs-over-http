@@ -74,24 +74,36 @@ func IsDirectory(path string) (bool, error) {
 
 func GetFileContentTypeExt(out *os.File, file string) (string, error) {
 	ext := filepath.Ext(file)
+	chr := "; charset=utf-8"
 
 	switch ext {
 	case ".txt", ".text":
-		return "text/plain; charset=utf-8", nil
+		return "text/plain" + chr, nil
 	case ".htm", ".html":
 		return "text/html", nil
 	case ".css":
 		return "text/css", nil
 	case ".js", ".mjs":
 		return "application/javascript", nil
+	case ".sh", ".zsh", ".ksh", ".bash", ".fish":
+		return "text/x-shellscript" + chr, nil
+	case ".diff", ".patch":
+		return "text/x-diff" + chr, nil
+	case ".json":
+		return "application/json" + chr, nil
 	case ".mov":
 		return "video/quicktime", nil
-	case ".json":
-		return "application/json; charset=utf-8", nil
 	case ".m3u8":
 		return "application/vnd.apple.mpegurl", nil
 	case ".m3u":
 		return "audio/mpegurl", nil
+		// net/http's util returns application/zip which is less specific than I would like
+	case ".apk", ".apks", ".apkm", ".xapk":
+		return "application/vnd.android.package-archive; charset=binary", nil
+		// net/http incorrectly detects us-ascii as utf-8. omitting because torrent files
+		// are almost always in binary format & not plain text.
+	case ".torrent":
+		return "application/x-bittorrent", nil
 	}
 
 	return GetFileContentType(out)
